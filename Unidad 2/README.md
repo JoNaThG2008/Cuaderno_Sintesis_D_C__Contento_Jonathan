@@ -36,10 +36,12 @@ Tiene cuatro entradas (I0, I1, I2, I3), dos selectores (S1, S0) y una salida (Y)
 **Expresión booleana:**
 
 $$
+
 Y = \overline{S_1}\overline{S_0}I_0
 + \overline{S_1}S_0I_1
 + S_1\overline{S_0}I_2
 + S_1S_0I_3
+  
 $$
 
 #### 2.2. Demultiplexores (DEMUX)
