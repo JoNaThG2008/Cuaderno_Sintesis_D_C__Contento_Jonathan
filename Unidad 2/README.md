@@ -12,10 +12,8 @@ A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios práct
 ## 📚 Índice de contenidos
 </details>
 <a id="semana-5"></a>
-
 <details>
 <summary><strong>🔵 SEMANA 5: Selección y codificación de datos</strong></summary>
-
 <br>
 
 ### 📌 Información general
@@ -24,9 +22,10 @@ A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios práct
 |:---|:---|
 | **Tema** | Multiplexores, demultiplexores, codificadores, decodificadores y displays de siete segmentos. |
 | **Práctica** | APE 005 – Codificación, decodificación y encaminamiento de datos. |
-| **Objetivo** | Comprender y comprobar los circuitos combinacionales que seleccionan, distribuyen, codifican y decodifican información digital. |
+| **Objetivos** | **O1:** montar un circuito que codifique la tecla presionada (74LS148) y la muestre en un display (74LS47), verificando cada etapa. **O2:** simular el 74LS138 como demultiplexor y el 74LS153 para implementar una función y un selector de cuatro fuentes. |
+| **Estado** | ✅ Desarrollada (montaje físico y simulación). |
 
-> 🔎 **VERIFICAR:** Confirmar el objetivo de la semana con la guía de la práctica APE 005.
+> 🔎 **VERIFICAR:** El reporte de la APE 005 la ubica en la **Unidad 1**, aunque corresponde a la semana 5. Confirmar en el sílabo en qué unidad debe registrarse.
 
 ---
 
@@ -106,7 +105,7 @@ Y1 = D2 OR D3
 Y0 = D1 OR D3
 ```
 
-> ⚠️ **REVISAR:** Estas ecuaciones solo son válidas si hay **exactamente una** entrada activa. Además, "ninguna entrada activa" y "D0 activa" producen la misma salida (00). Para distinguirlas se usa una señal de validez:
+> ⚠️ **REVISAR:** Estas ecuaciones solo valen con **exactamente una** entrada activa. "Ninguna entrada" y "D0 activa" dan la misma salida (00); para distinguirlas se usa una señal de validez:
 >
 > ```text
 > V = D0 OR D1 OR D2 OR D3
@@ -162,8 +161,6 @@ Es un dispositivo de visualización que representa números mediante siete segme
 | 8 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | 9 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
 
-> 🔎 **VERIFICAR:** La práctica usa un **74LS47** con display de **ánodo común**, cuyas salidas son activas en bajo (los niveles son inversos a los de esta tabla). Además, según su hoja de datos, el 74LS47 dibuja el 6 sin el segmento `a` y el 9 sin el segmento `d`.
-
 #### 1.6. Implementación de funciones con multiplexores
 
 Para implementar una función booleana, las variables se conectan a los selectores y en las entradas de datos se colocan los valores de la tabla de verdad. El ejemplo se desarrolla en la sección de ejercicios.
@@ -174,20 +171,19 @@ Para implementar una función booleana, las variables se conectan a los selector
 
 **Título:** Codificación, decodificación y encaminamiento de datos.
 
-La actividad consistió en el diseño, montaje y simulación de circuitos combinacionales de selección y codificación de datos, con circuitos integrados de la familia 74LS.
+Se aplicó la estrategia de **diseño verificado antes de implementado**: primero se simuló y después se montó por etapas, comprobando cada una antes de continuar. El montaje se alimentó con los 5 V de una placa Arduino UNO.
 
-#### 2.1. Montaje físico: codificador y display de siete segmentos
+#### 2.1. Componentes del montaje físico
 
-**Componentes:**
-
-| Componente | Función |
-|:---|:---|
-| 74LS148 | Codificador de prioridad de 8 a 3 líneas (entradas y salidas activas en bajo). |
-| 74LS04 | Seis inversores (se usaron dos). |
-| 74LS47 | Decodificador BCD a siete segmentos (salidas activas en bajo). |
-| Display de ánodo común | Visualización del número. |
-| Pulsadores (T0 a T3) | Entradas del circuito. |
-| LED | Indicador de tecla presionada. |
+| Cant. | Componente | Función |
+|:---:|:---|:---|
+| 1 | 74LS148 | Codificador de prioridad 8 a 3 (activo en bajo). |
+| 1 | 74LS04 | Inversores (se usaron dos). |
+| 1 | 74LS47 | Decodificador BCD a siete segmentos. |
+| 1 | Display de ánodo común | Visualización del dígito. |
+| 4 | Pulsadores | Teclas T0 a T3. |
+| 1 | LED | Indicador de tecla presionada. |
+| 4 / 7 / 1 | Resistencias de 10 kΩ / 330 Ω / 470 Ω | Entradas, segmentos y LED indicador. |
 
 ```mermaid
 flowchart LR
@@ -195,83 +191,134 @@ flowchart LR
     E --> I["74LS04<br>Inversores"]
     I --> D["74LS47<br>Decodificador"]
     D --> S["Display<br>ánodo común"]
+    E -- "GS'" --> L["LED tecla"]
 ```
 
-**Funcionamiento:** al presionar una tecla, el 74LS148 genera el código de la entrada activa. Como sus salidas son activas en bajo, dos inversores del 74LS04 adaptan las señales antes de enviarlas al 74LS47, que activa los segmentos del número correspondiente.
+![Esquemático de la Hoja 1](imagenes/ape05-esquema-hoja1.png)
 
-**Resultados registrados:**
+#### 2.2. Parte A: alimentación
 
-| Tecla presionada | Código tras los inversores | Número mostrado |
-|:---:|:---:|:---:|
-| Ninguna | 00 | 0 |
-| T0 | 00 | 0 |
-| T1 | 01 | 1 |
-| T2 | 10 | 2 |
-| T3 | 11 | 3 |
+| Integrado | Pin VCC | Pin GND | Tensión medida (V) |
+|:---|:---:|:---:|:---:|
+| 74LS148 | 16 | 8 | 5 |
+| 74LS04 | 14 | 7 | 5 |
+| 74LS47 | 16 | 8 | 5 |
 
-Al presionar varias teclas a la vez, prevaleció la de mayor índice.
+#### 2.3. Parte B: decodificador 74LS47 y display
 
-> 📝 **COMPLETAR:** Indicar de qué señal se obtuvo el LED de tecla presionada. La salida `GS` del 74LS148 permite distinguir "ninguna tecla" de "T0", que muestran el mismo número.
+Las entradas C y D se conectaron a GND, y LT' y RBI' a +5 V. Con LT' en GND se probaron todos los segmentos.
 
-> 🔎 **VERIFICAR:** Revisar en el montaje las conexiones de las entradas C y D del 74LS47 (a GND para mostrar 0–3), sus entradas de control (LT, BI/RBO, RBI), la entrada de habilitación EI del 74LS148 y las resistencias de los segmentos.
+| B (pin 1) | A (pin 7) | Dígito predicho | Dígito observado |
+|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 2 | 2 |
+| 1 | 1 | 3 | 3 |
 
-#### 2.2. Simulación del demultiplexor con 74LS138
+#### 2.4. Parte C: codificador 74LS148
 
-El 74LS138 es un decodificador de 3 a 8 líneas que puede funcionar como demultiplexor. Se usaron cuatro de sus salidas y una señal de reloj de 1 Hz como dato, conectada a una entrada de habilitación.
+EI' se conectó a GND y las entradas sin usar (I4' a I7') a +5 V.
 
-| Tecla | Salida seleccionada | Resultado |
-|:---:|:---:|:---|
-| Ninguna | Ninguna | Ningún LED parpadea |
-| T0 | Y0 | Parpadea el LED L0 |
-| T1 | Y1 | Parpadea el LED L1 |
-| T2 | Y2 | Parpadea el LED L2 |
-| T3 | Y3 | Parpadea el LED L3 |
+| Tecla | A1' A0' predicha | A1' A0' medida | LED "tecla" |
+|:---|:---:|:---:|:---:|
+| Ninguna | 11 | 11 | Apagado |
+| T0 | 11 | 11 | Encendido |
+| T1 | 10 | 10 | Encendido |
+| T2 | 01 | 01 | Encendido |
+| T3 | 00 | 00 | Encendido |
+| T1 y T3 juntas | 00 | 00 | Encendido |
 
-> ⚠️ **REVISAR:** Si los selectores provienen del codificador anterior, "ninguna tecla" y "T0" generan la misma dirección (00). Para que no parpadee ningún LED, `GS` u otra señal debe deshabilitar el 74LS138. Comprobar cómo se hizo en la simulación.
+#### 2.5. Parte D: integración
 
-> 📝 **COMPLETAR:** Indicar qué entrada de habilitación recibió el reloj (G1, G2A o G2B) y cómo se conectaron los LED. Las salidas del 74LS138 son activas en bajo y la entrada de selección que no se usa (C) debe fijarse en GND.
+| Tecla | A1 A0 tras 74LS04 | Dígito predicho | Dígito observado | LED "tecla" |
+|:---|:---:|:---:|:---:|:---:|
+| Ninguna | 00 | 0 | 0 | Apagado |
+| T0 | 00 | 0 | 0 | Encendido |
+| T1 | 01 | 1 | 1 | Encendido |
+| T2 | 10 | 2 | 2 | Encendido |
+| T3 | 11 | 3 | 3 | Encendido |
+| T1 y T3 juntas | 11 | 3 | 3 | Encendido |
+| T0 y T2 juntas | 10 | 2 | 2 | Encendido |
 
-#### 2.3. Simulación del multiplexor con 74LS153
+La salida `GS'` distingue "ninguna tecla" de "T0": ambas muestran 0, pero solo con T0 se enciende el LED.
 
-Se implementó una función de tres variables con A y B como selectores y C como dato:
+**Fotografías del montaje con distintas teclas presionadas:**
+
+| | |
+|:---:|:---:|
+| <img src="imagenes/ape05-montaje-1.jpg" alt="Montaje físico, prueba 1" width="320"> | <img src="imagenes/ape05-montaje-2.jpg" alt="Montaje físico, prueba 2" width="320"> |
+| <img src="imagenes/ape05-montaje-3.jpg" alt="Montaje físico, prueba 3" width="320"> | <img src="imagenes/ape05-montaje-4.jpg" alt="Montaje físico, prueba 4" width="320"> |
+
+#### 2.6. Parte E: demultiplexor con 74LS138 (simulación)
+
+**Conexiones:** A0 al pin 1 y A1 al pin 2; C (pin 3) y G2B' (pin 5) a GND; `GS'` a G2A' (pin 4); reloj de 1 Hz a G1 (pin 6). Cada salida Y0' a Y3' lleva un LED con resistencia de 470 Ω hacia +5 V.
+
+| Tecla | Salida seleccionada | LED observado |
+|:---|:---:|:---|
+| Ninguna | Ninguna (GS' = 1) | Ninguno |
+| T0 | Y0' | L0 parpadea a 1 Hz |
+| T1 | Y1' | L1 parpadea a 1 Hz |
+| T2 | Y2' | L2 parpadea a 1 Hz |
+| T3 | Y3' | L3 parpadea a 1 Hz |
+
+La línea de datos fue **G1**: cuando G1 = 1 (con GS' = 0), la salida seleccionada baja a 0 y enciende su LED.
+
+![Esquemático de la Hoja 2](imagenes/ape05-esquema-hoja2.png)
+
+![Simulación en Multisim de las Hojas 1 y 2](imagenes/ape05-simulacion-hojas1-2.png)
+
+#### 2.7. Parte F: multiplexor con 74LS153 (simulación)
 
 ```text
 F(A,B,C) = Σm(1,2,6,7)
+
+A -> pin 2 (selector B)      1C0 = C        1C2 = GND
+B -> pin 14 (selector A)     1C1 = NOT C    1C3 = +5 V
+1G' y 2G' a GND
 ```
 
-| Entrada de datos | Valor conectado |
-|:---:|:---:|
-| 1C0 | C |
-| 1C1 | NOT C |
-| 1C2 | 0 (GND) |
-| 1C3 | 1 (+5 V) |
+| A | B | C | Entrada seleccionada | F predicha | F simulada |
+|:---:|:---:|:---:|:---|:---:|:---:|
+| 0 | 0 | 0 | 1C0 = C | 0 | 0 |
+| 0 | 0 | 1 | 1C0 = C | 1 | 1 |
+| 0 | 1 | 0 | 1C1 = NOT C | 1 | 1 |
+| 0 | 1 | 1 | 1C1 = NOT C | 0 | 0 |
+| 1 | 0 | 0 | 1C2 = GND | 0 | 0 |
+| 1 | 0 | 1 | 1C2 = GND | 0 | 0 |
+| 1 | 1 | 0 | 1C3 = +5 V | 1 | 1 |
+| 1 | 1 | 1 | 1C3 = +5 V | 1 | 1 |
 
-| A | B | C | Entrada seleccionada | F |
-|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 1C0 | 0 |
-| 0 | 0 | 1 | 1C0 | 1 |
-| 0 | 1 | 0 | 1C1 | 1 |
-| 0 | 1 | 1 | 1C1 | 0 |
-| 1 | 0 | 0 | 1C2 | 0 |
-| 1 | 0 | 1 | 1C2 | 0 |
-| 1 | 1 | 0 | 1C3 | 1 |
-| 1 | 1 | 1 | 1C3 | 1 |
+**Segunda mitad como selector de cuatro fuentes (salida S):**
 
-> 🔎 **VERIFICAR:** En la hoja de datos del 74LS153, el selector **B** es el bit más significativo y **A** el menos significativo. Por eso la variable A de la función va al pin B del integrado, y la variable B al pin A. Las habilitaciones 1G y 2G son activas en bajo.
+| AB | Entrada | Fuente | Salida S observada |
+|:---:|:---:|:---|:---|
+| 00 | 2C0 | GND | Fija en 0 (apagada). |
+| 01 | 2C1 | +5 V | Fija en 1 (encendida). |
+| 10 | 2C2 | Reloj de 1 Hz | Oscila a 1 Hz. |
+| 11 | 2C3 | Reloj de 4 Hz | Parpadea a 4 Hz. |
 
-La segunda mitad del 74LS153 se usó como selector de cuatro fuentes: GND, +5 V, reloj de 1 Hz y reloj de 4 Hz. Así se comprobó que un multiplexor puede seleccionar niveles constantes y señales variables.
+![Esquemático de la Hoja 3](imagenes/ape05-esquema-hoja3.png)
 
-> 📝 **COMPLETAR:** Indicar qué fuente se conectó a cada entrada (2C0 a 2C3) y registrar lo observado en la salida 2Y.
+![Simulación en Multisim de la Hoja 3](imagenes/ape05-simulacion-hoja3.png)
 
-#### 2.4. Diagnóstico de fallas
+#### 2.8. Parte G: diagnóstico de fallas
 
-| Falla encontrada | Corrección |
-|:---|:---|
-| Orden invertido de las variables de selección del 74LS153. | Se corrigió la conexión. |
-| Conexión incorrecta de la habilitación del 74LS138. | Se corrigió la conexión. |
-| Conexión desplazada de un segmento del display. | Se corrigió la conexión. |
+| N.º | Síntoma observado | Causa | Corrección |
+|:---:|:---|:---|:---|
+| 1 | La función F invertía las combinaciones AB = 01 y AB = 10. | Orden invertido de los selectores del 74LS153 (B es el bit más significativo). | A al pin 2 y B al pin 14. |
+| 2 | En el 74LS138 todos los LED permanecían apagados. | `GS'` conectada a una entrada de habilitación activa en alto. | `GS'` al pin 4 (G2A') y pin 5 (G2B') a GND. |
+| 3 | El segmento `f` no encendió en la prueba con LT'. | Resistencia de 330 Ω desplazada del pin 15 del 74LS47. | Se reubicó en el pin 15 y se comprobó el 8. |
 
-> 📝 **COMPLETAR:** Describir para cada falla el síntoma observado, cómo se detectó y la conexión final correcta.
+#### 2.9. Preguntas de control
+
+- **¿Para qué sirve el 74LS04?** El 74LS148 entrega el código invertido. Sin inversores, al presionar T1 el display mostraría 2.
+- **¿Qué pasa al presionar T1 y T3?** Aparece 3, porque tiene prioridad la entrada de mayor índice.
+- **¿Y si I7' queda conectada a GND?** El display mostraría siempre 3, ya que solo A0' y A1' llegan al decodificador.
+- **¿Qué descarta la prueba LT'?** Segmentos dañados, resistencias abiertas, cables mal conectados o falta de alimentación en el común.
+
+#### 2.10. Archivos de simulación
+
+[📁 Carpeta de la simulación en Google Drive](https://drive.google.com/drive/folders/11Dp9RKVn0f9tPkYQzu9KxWHYVJGDYY74?usp=drive_link)
 
 ---
 
@@ -307,21 +354,40 @@ Es la alternativa más económica: A y B son los selectores y C pasa a las entra
 | 1 | 0 | 0 | 1 | I2 = C |
 | 1 | 1 | 0 | 1 | I3 = C |
 
-> 🔎 **VERIFICAR:** Los ejercicios teóricos usan `Σm(1,2,5,7)` y la práctica usa `Σm(1,2,6,7)`. Confirmar que ambas funciones son intencionales.
+> 📝 La práctica usa `Σm(1,2,6,7)`; la función `Σm(1,2,5,7)` de estos ejercicios es un ejemplo de estudio distinto.
+
+#### Ejercicio 3. Otra función con multiplexor 4:1
+
+**Enunciado:** implementar `G(A,B,C) = Σm(0,3,5,6)` con A y B como selectores.
+
+| AB | Valor de G | Entrada del MUX |
+|:---:|:---|:---:|
+| 00 | 1 cuando C = 0 | 1C0 = NOT C |
+| 01 | 1 cuando C = 1 | 1C1 = C |
+| 10 | 1 cuando C = 1 | 1C2 = C |
+| 11 | 1 cuando C = 0 | 1C3 = NOT C |
+
+#### Ejercicio 4. Corriente de los LED
+
+Con 2 V de caída en el LED y 0,4 V en la salida del integrado:
+
+```text
+I segmento = (5 - 2 - 0,4) / 330 = 7,88 mA
+I LED tecla = (5 - 2 - 0,4) / 470 = 5,53 mA
+```
 
 ---
 
 ### 4. 📷 Registro de evidencias
 
-| Evidencia | Descripción | Estado |
-|:---|:---|:---:|
-| Montaje físico | 74LS148, 74LS04 y 74LS47 con display. | ⏳ Pendiente |
-| Simulación del demultiplexor | 74LS138 con cuatro salidas. | ⏳ Pendiente |
-| Simulación del multiplexor | Función lógica con 74LS153. | ⏳ Pendiente |
-| Tablas de resultados | Valores previstos y observados. | ⏳ Pendiente |
-| Diagnóstico de fallas | Errores y correcciones. | ⏳ Pendiente |
-
-> 📝 **COMPLETAR:** Agregar fotografías y capturas. En las tablas de la práctica, separar las columnas de **valor previsto** y **valor observado**.
+| Evidencia | Sección | Estado |
+|:---|:---:|:---:|
+| Fotografías del montaje físico | 2.5 | ✅ Insertadas |
+| Simulación del demultiplexor | 2.6 | ✅ Insertada |
+| Simulación del multiplexor | 2.7 | ✅ Insertada |
+| Tablas de valores previstos y observados | 2.3 a 2.7 | ✅ Registradas |
+| Diagnóstico de fallas | 2.8 | ✅ Registrado |
+| Archivos de simulación | 2.10 | ✅ Enlazados |
 
 ---
 
@@ -336,7 +402,9 @@ Es la alternativa más económica: A y B son los selectores y C pasa a las entra
 
 ### 6. 📝 Conclusión
 
-El estudio de la selección y codificación de datos permitió comprender los circuitos combinacionales que administran información digital. Se identificaron las diferencias entre multiplexores, demultiplexores, codificadores y decodificadores, y se conoció el funcionamiento de los displays de siete segmentos. Además, se comprobó que los multiplexores no solo seleccionan señales, sino que también permiten implementar funciones lógicas.
+El estudio de la selección y codificación de datos permitió comprender los circuitos combinacionales que administran información digital y las diferencias entre multiplexores, demultiplexores, codificadores y decodificadores.
+
+En la práctica, acoplar el 74LS148 con el 74LS47 exigió compatibilizar su polaridad mediante inversores, y se confirmó que prevalece la tecla de mayor índice. Las simulaciones mostraron que el 74LS138 funciona como demultiplexor usando una habilitación como línea de datos, y que el 74LS153 permite implementar funciones de tres variables. Verificar por etapas facilitó localizar las fallas.
 
 [⬆ Volver al índice](#-índice-de-contenidos) · [Semana 7 ➡](#semana-7)
 
@@ -357,7 +425,9 @@ El estudio de la selección y codificación de datos permitió comprender los ci
 |:---|:---|
 | **Tema** | Latches SR y D, señal de reloj, diagramas de tiempo y temporizador 555. |
 | **Práctica** | APE 006 – Almacenamiento de un bit con latches. |
-| **Objetivo** | Comprobar mediante simulación cómo los latches SR y D almacenan un bit, cómo responden a distintas secuencias de entrada y qué ocurre en el estado prohibido. |
+| **Objetivos** | **O1:** montar un latch S'R' con dos compuertas NAND (74LS00) y comprobar set, reset, memoria y estado prohibido. **O2:** ampliarlo a un latch D con habilitación, gobernarlo con un NE555 a 1 Hz y contrastar la frecuencia medida con la calculada. |
+| **Estado** | ✅ Desarrollada (simulación y montaje en protoboard). |
+| **Fechas** | Montaje: 1/12/2026 · Demostración: 2/12/2026. |
 
 ---
 
@@ -455,15 +525,89 @@ RA y RB son resistencias (en ohmios) y C es la capacitancia (en faradios). En la
 
 **Título:** Almacenamiento de un bit con latches.
 
-**Actividades contempladas en la práctica:**
+**Convenciones:** pulsador suelto = 1 y presionado = 0. LED1 (Q) y LED2 (Q') se conectan en sumidero: **LED encendido = salida 0**. LED3 encendido = reloj en 1. Con el puente J1 colocado, EN = 0 (retiene); sin J1, EN = 1 (transparente).
 
-1. Construir en simulación latches SR y D con compuertas universales.
-2. Comprobar el almacenamiento de un bit ante distintas secuencias de entrada.
-3. Identificar el estado prohibido del latch SR.
-4. Incorporar una señal de reloj generada con un temporizador 555.
-5. Verificar el comportamiento de los circuitos mediante sus salidas.
+#### 2.1. Simulación previa (Multisim)
 
-> 📝 **COMPLETAR:** Indicar el simulador utilizado, la secuencia de entradas aplicada, los valores de RA, RB y C, y los resultados observados.
+> 🖼️ **PON AQUÍ LA IMAGEN DE: LA SIMULACIÓN EN MULTISIM DEL LATCH S'R' (FIGURA 1)**
+
+#### 2.2. Parte A: latch S'R'
+
+| Paso | Acción | S' | R' | Q,Q' predichos | LED1 / LED2 | Q,Q' observados |
+|:---:|:---|:---:|:---:|:---:|:---|:---:|
+| 1 | Energizar con SW1 y SW2 sueltos | 1 | 1 | 1,0 | Apagado / Encendido | 1,0 |
+| 2 | Presionar SW1 | 0 | 1 | 1,0 | Apagado / Encendido | 1,0 |
+| 3 | Soltar SW1 | 1 | 1 | 1,0 | Apagado / Encendido | 1,0 |
+| 4 | Presionar SW2 | 1 | 0 | 0,1 | Encendido / Apagado | 0,1 |
+| 5 | Soltar SW2 | 1 | 1 | 0,1 | Encendido / Apagado | 0,1 |
+| 6 | Presionar SW1 y SW2 | 0 | 0 | 1,1 | Apagado / Apagado | 1,1 |
+| 7 | Soltar solo SW1 | 1 | 0 | 0,1 | Encendido / Apagado | 0,1 |
+| 8 | Soltar SW2 | 1 | 1 | 0,1 | Encendido / Apagado | 0,1 |
+
+**Liberación simultánea de ambos pulsadores:**
+
+| Intento | 1 | 2 | 3 | 4 | 5 |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Q,Q' final | 1,0 | 0,1 | 1,0 | 1,0 | 0,1 |
+
+El resultado varió porque las dos señales nunca cambian exactamente a la vez: influyen el rebote de los contactos y los retardos de las compuertas.
+
+[🎥 Evidencia de la Parte A](https://drive.google.com/file/d/1sbkXttkWbUpexgTf71RC5aA5kbsJMjj4/view?usp=sharing)
+
+> 🖼️ **PON AQUÍ LA IMAGEN DE: EL MONTAJE EN PROTOBOARD DEL LATCH S'R'**
+
+#### 2.3. Parte B: latch D con habilitación
+
+| Paso | Acción | EN | D | Q,Q' predichos | LED1 / LED2 | Q,Q' observados |
+|:---:|:---|:---:|:---:|:---:|:---|:---:|
+| 1 | Sin J1, SW1 suelto | 1 | 1 | 1,0 | Apagado / Encendido | 1,0 |
+| 2 | Presionar SW1 | 1 | 0 | 0,1 | Encendido / Apagado | 0,1 |
+| 3 | Soltar SW1 | 1 | 1 | 1,0 | Apagado / Encendido | 1,0 |
+| 4 | Colocar J1 | 0 | 1 | 1,0 | Apagado / Encendido | 1,0 |
+| 5 | Con J1, presionar SW1 | 0 | 0 | 1,0 | Apagado / Encendido | 1,0 |
+| 6 | Sin soltar SW1, retirar J1 | 1 | 0 | 0,1 | Encendido / Apagado | 0,1 |
+| 7 | Sin soltar SW1, colocar J1 | 0 | 0 | 0,1 | Encendido / Apagado | 0,1 |
+| 8 | Con J1, soltar SW1 | 0 | 1 | 0,1 | Encendido / Apagado | 0,1 |
+
+> 🖼️ **PON AQUÍ LA IMAGEN DE: EL MONTAJE EN PROTOBOARD DEL LATCH D**
+
+#### 2.4. Parte C: reloj NE555 + latch D
+
+Componentes del reloj: R3 = 10 kΩ, R4 = 68 kΩ y C1 = 10 µF. La frecuencia se midió contando parpadeos en 30 s (29, 30 y 29; promedio 29,33).
+
+| Magnitud | Calculado | Medido |
+|:---|:---:|:---:|
+| t_H | 0,541 s | 0,541 s |
+| t_L | 0,471 s | 0,471 s |
+| T | 1,012 s | 1,023 s |
+| f | 0,988 Hz | 0,978 Hz |
+| Ciclo de trabajo | 53,4 % | 53,4 % |
+| Error de f | — | ≈ 1,0 % |
+
+> ⚠️ **REVISAR:** El informe indica un error de 1,1 %, pero `|0,978 - 0,988| / 0,988 = 1,0 %`. Además, t_H, t_L y el ciclo de trabajo "medidos" son idénticos a los calculados y el conteo de parpadeos no permite medirlos por separado. Confirmar con el grupo cómo se obtuvieron o marcarlos como no medidos.
+
+La diferencia de frecuencia se atribuye a las tolerancias de C1 (±20 %) y de las resistencias, y a la resolución del conteo manual.
+
+**Comportamiento del latch D gobernado por el reloj:**
+
+| Prueba | Observación (coincidió con la predicción) |
+|:---|:---|
+| SW1 suelto (D = 1) | Q permanece en 1. |
+| Mantener SW1 presionado (D = 0) | LED1 se enciende cuando se enciende LED3, no antes. |
+| Soltar SW1 con LED3 apagado | LED1 sigue encendido hasta el siguiente nivel alto. |
+| Pulsar rápido con LED3 apagado | LED1 no cambia. |
+| Pulsar con LED3 encendido | LED1 sigue a D. |
+
+[🎥 Video de la práctica](https://drive.google.com/file/d/1S3EnSr_EX-ag6m26giSTRDkmFlpoTqrz/view?usp=sharing)
+
+> 🖼️ **PON AQUÍ LA IMAGEN DE: EL MONTAJE DEL RELOJ NE555 CON EL LATCH D**
+
+#### 2.5. Preguntas de control
+
+- **¿Por qué con S' = R' = 1 conserva el estado?** Cada NAND entrega el complemento de la otra salida, así que (1,0) y (0,1) se sostienen solos.
+- **¿Por qué los LED van en sumidero?** El SN74LS00 entrega solo 0,4 mA en alto, pero absorbe hasta 8 mA en bajo. Con 330 Ω circulan unos 5 mA.
+- **¿Por qué el latch D no sirve para alternar una lámpara?** Es transparente mientras EN = 1; al realimentar D = Q' la salida oscilaría. Se necesita un flip-flop disparado por flanco.
+- **¿Afecta el rebote de SW1 al latch S'R'?** No cambia el estado final: cada rebote repite la misma orden o deja al latch en memoria.
 
 ---
 
@@ -525,21 +669,31 @@ NOT_Q = NOT (R_n AND Q)
 
 **Resultado:** ambas almacenan un bit y evitan la combinación prohibida.
 
-> ⚠️ **REVISAR:** La práctica pide **compuertas universales**. La opción A usa además AND y NOT, por lo que la opción B (cuatro compuertas NAND) se ajusta mejor a ese requisito.
+> 📝 En la práctica APE 006 se usó la **opción B** (compuertas NAND). El latch con NOR de la sección 3.1 se estudió solo de forma teórica.
+
+#### 3.4. Reloj NE555 con R4 = 47 kΩ
+
+```text
+t_H = 0,693 * (10 000 + 47 000) * 0,00001 = 0,395 s
+t_L = 0,693 * 47 000 * 0,00001            = 0,326 s
+T   = 0,721 s
+f   = 1 / T = 1,39 Hz
+Ciclo de trabajo = 54,8 %
+```
+
+En esta configuración el ciclo de trabajo no puede ser exactamente 50 %, porque la carga pasa por R3 + R4 y la descarga solo por R4.
 
 ---
 
 ### 4. 📷 Registro de evidencias
 
-| Evidencia | Descripción | Estado |
-|:---|:---|:---:|
-| Simulación del latch SR | Circuito con compuertas universales. | ⏳ Pendiente |
-| Simulación del latch D | Almacenamiento de un bit. | ⏳ Pendiente |
-| Tabla de resultados | Respuesta ante diferentes entradas. | ⏳ Pendiente |
-| Estado prohibido | Comportamiento de ambas salidas. | ⏳ Pendiente |
-| Señal de reloj | 555 en configuración astable. | ⏳ Pendiente |
-
-> 📝 **COMPLETAR:** Agregar las capturas de las simulaciones y los resultados realmente obtenidos.
+| Evidencia | Sección | Estado |
+|:---|:---:|:---:|
+| Simulación en Multisim | 2.1 | ⏳ Falta insertar imagen |
+| Montaje del latch S'R' | 2.2 | ✅ Enlace · ⏳ Falta imagen |
+| Montaje del latch D | 2.3 | ⏳ Falta insertar imagen |
+| Reloj NE555 + latch D | 2.4 | ✅ Video · ⏳ Falta imagen |
+| Tablas de resultados y estado prohibido | 2.2 a 2.4 | ✅ Registradas |
 
 ---
 
@@ -555,9 +709,7 @@ NOT_Q = NOT (R_n AND Q)
 
 ### 6. 📝 Conclusión
 
-La lógica secuencial permite que un circuito recuerde información gracias a la realimentación. Los latches SR almacenan un bit mediante órdenes de establecimiento y reinicio, y el latch D simplifica su control y evita la combinación prohibida. La señal de reloj y los parámetros de tiempo son la base para sincronizar circuitos más complejos.
-
-> 📝 **COMPLETAR:** Añadir una conclusión sobre lo observado al realizar la práctica APE 006.
+La lógica secuencial permite que un circuito recuerde información gracias a la realimentación. En la práctica, el latch S'R' con NAND reprodujo los estados de set, reset y memoria; en el estado prohibido ambas salidas quedaron en 1 y, al liberarlas a la vez, el resultado fue impredecible. El latch D copió su entrada con EN = 1 y la retuvo con EN = 0. El reloj NE555 gobernó correctamente el latch, con una frecuencia medida muy cercana a la calculada.
 
 [⬅ Semana 5](#semana-5) · [⬆ Volver al índice](#-índice-de-contenidos) · [Semana 8 ➡](#semana-8)
 
@@ -579,6 +731,7 @@ La lógica secuencial permite que un circuito recuerde información gracias a la
 | **Tema** | Flip-flops D, JK y T, entradas asíncronas, tablas características y de excitación. |
 | **Práctica** | APE 007 – Flip-flops y disparo por flanco. |
 | **Objetivo** | Comprender el funcionamiento de los flip-flops y su uso en circuitos secuenciales sincronizados con una señal de reloj. |
+| **Estado** | 📚 Investigación teórica. La actividad APE 007 no se desarrolló. |
 
 ---
 
@@ -691,23 +844,7 @@ Indican qué valores deben tener las entradas para lograr una transición entre 
 
 ### 2. 🧪 Actividad práctica APE 007
 
-**Título:** Flip-flops y disparo por flanco.
-
-**Actividades contempladas en la práctica:**
-
-1. Simular flip-flops D y JK.
-2. Comparar el comportamiento ante flancos de subida y de bajada.
-3. Experimentar con las entradas asíncronas PRESET y CLEAR.
-4. Comparar el funcionamiento de un latch con el de un flip-flop.
-
-**Aspectos que se deben comprobar:**
-
-- El cambio de estado ocurre en el flanco correspondiente.
-- El flip-flop D almacena el valor de su entrada.
-- El flip-flop JK realiza mantenimiento, SET, RESET y conmutación.
-- Las entradas asíncronas modifican la salida sin depender del reloj.
-
-> 📝 **COMPLETAR:** Indicar el simulador, los componentes utilizados y lo observado en cada prueba.
+> ℹ️ **No se desarrolló la actividad práctica.** En esta semana se realizó únicamente la investigación de los contenidos, presentada en la síntesis teórica y en los ejercicios.
 
 ---
 
@@ -759,15 +896,7 @@ Indican qué valores deben tener las entradas para lograr una transición entre 
 
 ### 4. 📷 Registro de evidencias
 
-| Evidencia | Descripción | Estado |
-|:---|:---|:---:|
-| Captura 1 | Simulación del flip-flop D. | ⏳ Pendiente |
-| Captura 2 | Simulación del flip-flop JK. | ⏳ Pendiente |
-| Captura 3 | Comprobación de los flancos de reloj. | ⏳ Pendiente |
-| Captura 4 | Prueba de las entradas asíncronas. | ⏳ Pendiente |
-| Captura 5 | Comparación entre latch y flip-flop. | ⏳ Pendiente |
-
-> 📝 **COMPLETAR:** Agregar las capturas y observaciones obtenidas durante la simulación.
+No hay evidencias prácticas porque la actividad APE 007 no se desarrolló.
 
 ---
 
@@ -783,8 +912,6 @@ Indican qué valores deben tener las entradas para lograr una transición entre 
 ### 6. 📝 Conclusión
 
 Los flip-flops son elementos fundamentales de los circuitos secuenciales porque almacenan información y cambian de estado en sincronía con una señal de reloj. Se estudiaron los tipos D, JK y T, sus tablas características y de excitación, las entradas asíncronas y su diferencia con los latches. Estos conceptos son la base para diseñar circuitos secuenciales más complejos.
-
-> 📝 **COMPLETAR:** Añadir una conclusión sobre lo observado al realizar la práctica APE 007.
 
 [⬅ Semana 7](#semana-7) · [⬆ Volver al índice](#-índice-de-contenidos) · [Semana 9 ➡](#semana-9)
 
@@ -806,6 +933,7 @@ Los flip-flops son elementos fundamentales de los circuitos secuenciales porque 
 | **Tema** | Análisis y diseño de circuitos secuenciales sincrónicos mediante máquinas de estados finitos. |
 | **Práctica** | APE 008 – Diseño de una máquina de estados finitos. |
 | **Objetivo** | Aplicar un procedimiento de diseño que transforme un problema de control en un circuito secuencial. |
+| **Estado** | 📚 Investigación teórica. La actividad APE 008 no se desarrolló. |
 
 ---
 
@@ -867,32 +995,13 @@ En el **diagrama de estados**, los círculos representan estados y las flechas, 
 
 ### 2. 🧪 Actividad práctica APE 008
 
-**Título:** Diseño de una máquina de estados finitos.
-
-**Actividades contempladas en la práctica:**
-
-1. Convertir un requerimiento de control en un diagrama de estados.
-2. Elaborar la tabla de transiciones.
-3. Asignar códigos binarios a los estados.
-4. Obtener las ecuaciones de entrada de los flip-flops.
-5. Simplificar las ecuaciones con mapas de Karnaugh.
-6. Implementar y simular el circuito.
-7. Comprobar que las transiciones correspondan al comportamiento esperado.
-
-**Aspectos que se deben comprobar:**
-
-- Cada combinación de entradas produce la transición correspondiente.
-- El circuito conserva su estado entre flancos de reloj.
-- Las salidas responden según el modelo seleccionado.
-- Las ecuaciones representan correctamente la tabla de estados.
-
-> 🔎 **VERIFICAR:** Confirmar en la guía si el detector de secuencia 101 es el requerimiento asignado para la APE 008 o solo un ejercicio de estudio.
+> ℹ️ **No se desarrolló la actividad práctica.** En esta semana se realizó únicamente la investigación de los contenidos, presentada en la síntesis teórica y en los ejercicios.
 
 ---
 
 ### 3. 💡 Ejercicios y circuitos resueltos
 
-> **Tipo:** resuelto teóricamente.
+> **Tipo:** ejercicio de estudio resuelto teóricamente (no simulado ni implementado).
 
 #### Detector de la secuencia 101
 
@@ -1030,15 +1139,7 @@ Entrada de prueba: `1 0 1 0 1 1 0 1`
 
 ### 4. 📷 Registro de evidencias
 
-| Evidencia | Descripción | Estado |
-|:---|:---|:---:|
-| Captura 1 | Diagrama de estados. | ⏳ Pendiente |
-| Captura 2 | Tabla de transiciones y asignación binaria. | ⏳ Pendiente |
-| Captura 3 | Mapas de Karnaugh y ecuaciones. | ⏳ Pendiente |
-| Captura 4 | Implementación con flip-flops. | ⏳ Pendiente |
-| Captura 5 | Simulación de las transiciones. | ⏳ Pendiente |
-
-> 📝 **COMPLETAR:** Incorporar las capturas y observaciones obtenidas durante la práctica.
+No hay evidencias prácticas porque la actividad APE 008 no se desarrolló.
 
 ---
 
@@ -1055,8 +1156,6 @@ Entrada de prueba: `1 0 1 0 1 1 0 1`
 ### 6. 📝 Conclusión
 
 Las máquinas de estados finitos permiten diseñar circuitos secuenciales que responden a las entradas mediante estados y transiciones. Se estudiaron los modelos Moore y Mealy y el procedimiento para transformar un problema de control en un circuito digital. El detector de la secuencia 101 permitió aplicar ese procedimiento, desde el diagrama de estados hasta las ecuaciones lógicas.
-
-> 📝 **COMPLETAR:** Añadir una conclusión sobre lo observado al simular el circuito de la práctica APE 008.
 
 [⬅ Semana 8](#semana-8) · [⬆ Volver al índice](#-índice-de-contenidos)
 
