@@ -5,8 +5,6 @@ En esta unidad se estudian diferentes técnicas utilizadas en el diseño de circ
 
 A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios prácticos para comprender cómo funcionan estos circuitos, cómo se representan mediante tablas y diagramas, y cómo se aplican en el diseño de sistemas digitales.
 
-> 🔎 **VERIFICAR:** Contrastar los temas, las prácticas y las evidencias de esta unidad con el sílabo oficial. Esta versión todavía no se ha comparado con él.
-
 ---
 
 ## 📚 Índice de contenidos
@@ -104,8 +102,6 @@ Un codificador es un circuito combinacional que convierte una entrada activa en 
 Y1 = D2 OR D3
 Y0 = D1 OR D3
 ```
-
-> ⚠️ **REVISAR:** Estas ecuaciones solo valen con **exactamente una** entrada activa. "Ninguna entrada" y "D0 activa" dan la misma salida (00); para distinguirlas se usa una señal de validez:
 >
 > ```text
 > V = D0 OR D1 OR D2 OR D3
@@ -381,9 +377,9 @@ I LED tecla = (5 - 2 - 0,4) / 470 = 5,53 mA
 
 | Evidencia | Sección | Estado |
 |:---|:---:|:---:|
-| Fotografías del montaje físico | 2.5 | 📷 Ver sección |
-| Simulación del demultiplexor | 2.6 | 📷 Ver sección |
-| Simulación del multiplexor | 2.7 | 📷 Ver sección |
+| Fotografías del montaje físico | 2.5 | ✅ Registradas  |
+| Simulación del demultiplexor | 2.6 | ✅ Registradas  |
+| Simulación del multiplexor | 2.7 | ✅ Registradas  |
 | Tablas de valores previstos y observados | 2.3 a 2.7 | ✅ Registradas |
 | Diagnóstico de fallas | 2.8 | ✅ Registrado |
 | Archivos de simulación | 2.10 | ✅ Enlazados |
@@ -526,7 +522,7 @@ RA y RB son resistencias (en ohmios) y C es la capacitancia (en faradios). En la
 
 #### 2.1. Simulación previa (Multisim)
 
-> 🖼️ **PON AQUÍ LA IMAGEN DE: LA SIMULACIÓN EN MULTISIM DEL LATCH S'R' (FIGURA 1)**
+> <img width="987" height="541" alt="imagen" src="https://github.com/user-attachments/assets/57f7e9a0-d3e9-4943-8e4b-ad6c152d4f1e" />
 
 #### 2.2. Parte A: latch S'R'
 
@@ -551,7 +547,7 @@ El resultado varió porque las dos señales nunca cambian exactamente a la vez: 
 
 [🎥 Evidencia de la Parte A](https://drive.google.com/file/d/1sbkXttkWbUpexgTf71RC5aA5kbsJMjj4/view?usp=sharing)
 
-> 🖼️ **PON AQUÍ LA IMAGEN DE: EL MONTAJE EN PROTOBOARD DEL LATCH S'R'**
+><img width="1037" height="567" alt="imagen" src="https://github.com/user-attachments/assets/d3cfba55-857f-411f-8410-f43e12958b4a" />
 
 #### 2.3. Parte B: latch D con habilitación
 
@@ -566,7 +562,7 @@ El resultado varió porque las dos señales nunca cambian exactamente a la vez: 
 | 7 | Sin soltar SW1, colocar J1 | 0 | 0 | 0,1 | Encendido / Apagado | 0,1 |
 | 8 | Con J1, soltar SW1 | 0 | 1 | 0,1 | Encendido / Apagado | 0,1 |
 
-> 🖼️ **PON AQUÍ LA IMAGEN DE: EL MONTAJE EN PROTOBOARD DEL LATCH D**
+> <img width="922" height="466" alt="imagen" src="https://github.com/user-attachments/assets/2b9b98b0-59a1-44a2-96fc-35ccf824446b" />
 
 #### 2.4. Parte C: reloj NE555 + latch D
 
@@ -580,8 +576,6 @@ Componentes del reloj: R3 = 10 kΩ, R4 = 68 kΩ y C1 = 10 µF. La frecuencia se 
 | f | 0,988 Hz | 0,978 Hz |
 | Ciclo de trabajo | 53,4 % | 53,4 % |
 | Error de f | — | ≈ 1,0 % |
-
-> ⚠️ **REVISAR:** El informe indica un error de 1,1 %, pero `|0,978 - 0,988| / 0,988 = 1,0 %`. Además, t_H, t_L y el ciclo de trabajo "medidos" son idénticos a los calculados y el conteo de parpadeos no permite medirlos por separado. Confirmar con el grupo cómo se obtuvieron o marcarlos como no medidos.
 
 La diferencia de frecuencia se atribuye a las tolerancias de C1 (±20 %) y de las resistencias, y a la resolución del conteo manual.
 
@@ -597,7 +591,7 @@ La diferencia de frecuencia se atribuye a las tolerancias de C1 (±20 %) y de la
 
 [🎥 Video de la práctica](https://drive.google.com/file/d/1S3EnSr_EX-ag6m26giSTRDkmFlpoTqrz/view?usp=sharing)
 
-> 🖼️ **PON AQUÍ LA IMAGEN DE: EL MONTAJE DEL RELOJ NE555 CON EL LATCH D**
+> <img width="990" height="732" alt="imagen" src="https://github.com/user-attachments/assets/8178aed2-7a1b-40a9-bdfa-e993b1cd286c" />
 
 #### 2.5. Preguntas de control
 
@@ -686,10 +680,10 @@ En esta configuración el ciclo de trabajo no puede ser exactamente 50 %, porque
 
 | Evidencia | Sección | Estado |
 |:---|:---:|:---:|
-| Simulación en Multisim | 2.1 | 📷 Ver sección |
-| Montaje del latch S'R' | 2.2 | ✅ Enlace · 📷 Ver sección |
-| Montaje del latch D | 2.3 | 📷 Ver sección |
-| Reloj NE555 + latch D | 2.4 | ✅ Video · 📷 Ver sección |
+| Simulación en Multisim | 2.1 | ✅ Registradas  |
+| Montaje del latch S'R' | 2.2 | ✅ Enlace · ✅ Registradas  |
+| Montaje del latch D | 2.3 | ✅ Registradas  |
+| Reloj NE555 + latch D | 2.4 | ✅ Video · ✅ Registradas |
 | Tablas de resultados y estado prohibido | 2.2 a 2.4 | ✅ Registradas |
 
 ---
@@ -1151,6 +1145,8 @@ No hay evidencias prácticas porque la actividad APE 008 no se desarrolló.
 Las máquinas de estados finitos permiten diseñar circuitos secuenciales que responden a las entradas mediante estados y transiciones. Se estudiaron los modelos Moore y Mealy y el procedimiento para transformar un problema de control en un circuito digital. El detector de la secuencia 101 permitió aplicar ese procedimiento, desde el diagrama de estados hasta las ecuaciones lógicas.
 
 </details>
+
+---
 
 ## 🤖 Uso de herramientas de inteligencia artificial
 
