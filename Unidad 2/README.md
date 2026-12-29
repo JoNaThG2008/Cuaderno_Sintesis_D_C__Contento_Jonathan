@@ -1062,6 +1062,12 @@ Las máquinas de estados finitos permiten diseñar circuitos secuenciales que re
 
 </details>
 
+## 🤖 Uso de herramientas de inteligencia artificial
+
+Para la elaboración de este documento se utilizó ChatGPT como herramienta de apoyo para organizar la información, mejorar la estructura y presentación del repositorio en GitHub, y facilitar la redacción y comprensión de los temas correspondientes a las semanas 5, 7, 8 y 9.
+
+La información generada fue revisada y contrastada con los contenidos establecidos en el sílabo de la asignatura y las guías de actividades práctico-experimentales (APE). La inteligencia artificial se utilizó como herramienta de apoyo y no como sustituto del estudio, análisis y comprensión de los contenidos por parte del estudiante.
+
 ---
 
 [⬅ Volver al inicio](../README.md)
