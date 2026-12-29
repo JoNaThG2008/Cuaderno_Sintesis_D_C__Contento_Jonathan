@@ -10,7 +10,7 @@ A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios práct
 ---
 
 ## 📚 Índice de contenidos
-</details>
+
 <a id="semana-5"></a>
 <details>
 <summary><strong>🔵 SEMANA 5: Selección y codificación de datos</strong></summary>
@@ -194,7 +194,7 @@ flowchart LR
     E -- "GS'" --> L["LED tecla"]
 ```
 
-![Esquemático de la Hoja 1](imagenes/ape05-esquema-hoja1.png)
+> <img width="885" height="447" alt="ape05-esquema-hoja1" src="https://github.com/user-attachments/assets/d53f0118-b01c-495a-ab24-37f66c676b12" />
 
 #### 2.2. Parte A: alimentación
 
@@ -242,12 +242,17 @@ EI' se conectó a GND y las entradas sin usar (I4' a I7') a +5 V.
 
 La salida `GS'` distingue "ninguna tecla" de "T0": ambas muestran 0, pero solo con T0 se enciende el LED.
 
-**Fotografías del montaje con distintas teclas presionadas:**
+> <img width="476" height="635" alt="ape05-montaje-1" src="https://github.com/user-attachments/assets/22ca777c-e42b-4f18-be78-a996cd26ecae" />
 
-| | |
-|:---:|:---:|
-| <img src="imagenes/ape05-montaje-1.jpg" alt="Montaje físico, prueba 1" width="320"> | <img src="imagenes/ape05-montaje-2.jpg" alt="Montaje físico, prueba 2" width="320"> |
-| <img src="imagenes/ape05-montaje-3.jpg" alt="Montaje físico, prueba 3" width="320"> | <img src="imagenes/ape05-montaje-4.jpg" alt="Montaje físico, prueba 4" width="320"> |
+
+> <img width="469" height="625" alt="ape05-montaje-2" src="https://github.com/user-attachments/assets/54ddf578-b3dd-42bb-9644-c26b7e366cc8" />
+
+
+> <img width="455" height="607" alt="ape05-montaje-3" src="https://github.com/user-attachments/assets/51844ef5-79ac-413d-a2a1-8ae568c53083" />
+
+
+> <img width="464" height="619" alt="ape05-montaje-4" src="https://github.com/user-attachments/assets/ec38a616-1cf5-4849-b94f-42eac7e67ec1" />
+
 
 #### 2.6. Parte E: demultiplexor con 74LS138 (simulación)
 
@@ -263,9 +268,10 @@ La salida `GS'` distingue "ninguna tecla" de "T0": ambas muestran 0, pero solo c
 
 La línea de datos fue **G1**: cuando G1 = 1 (con GS' = 0), la salida seleccionada baja a 0 y enciende su LED.
 
-![Esquemático de la Hoja 2](imagenes/ape05-esquema-hoja2.png)
+> <img width="885" height="755" alt="ape05-esquema-hoja2" src="https://github.com/user-attachments/assets/8aaa7971-f86a-4e1c-8a98-b4c630621e7b" />
 
-![Simulación en Multisim de las Hojas 1 y 2](imagenes/ape05-simulacion-hojas1-2.png)
+> <img width="885" height="364" alt="ape05-simulacion-hojas1-2" src="https://github.com/user-attachments/assets/1ce00a82-ab67-44cb-9333-941f4476c0ec" />
+
 
 #### 2.7. Parte F: multiplexor con 74LS153 (simulación)
 
@@ -297,9 +303,8 @@ B -> pin 14 (selector A)     1C1 = NOT C    1C3 = +5 V
 | 10 | 2C2 | Reloj de 1 Hz | Oscila a 1 Hz. |
 | 11 | 2C3 | Reloj de 4 Hz | Parpadea a 4 Hz. |
 
-![Esquemático de la Hoja 3](imagenes/ape05-esquema-hoja3.png)
-
-![Simulación en Multisim de la Hoja 3](imagenes/ape05-simulacion-hoja3.png)
+> <img width="885" height="644" alt="ape05-esquema-hoja3" src="https://github.com/user-attachments/assets/554ce637-f227-4c83-8023-67273e6a4766" />
+> <img width="885" height="363" alt="ape05-simulacion-hoja3" src="https://github.com/user-attachments/assets/e6628405-26a4-48d7-9219-1371c2c8ad33" />
 
 #### 2.8. Parte G: diagnóstico de fallas
 
@@ -315,10 +320,6 @@ B -> pin 14 (selector A)     1C1 = NOT C    1C3 = +5 V
 - **¿Qué pasa al presionar T1 y T3?** Aparece 3, porque tiene prioridad la entrada de mayor índice.
 - **¿Y si I7' queda conectada a GND?** El display mostraría siempre 3, ya que solo A0' y A1' llegan al decodificador.
 - **¿Qué descarta la prueba LT'?** Segmentos dañados, resistencias abiertas, cables mal conectados o falta de alimentación en el común.
-
-#### 2.10. Archivos de simulación
-
-[📁 Carpeta de la simulación en Google Drive](https://drive.google.com/drive/folders/11Dp9RKVn0f9tPkYQzu9KxWHYVJGDYY74?usp=drive_link)
 
 ---
 
@@ -354,8 +355,6 @@ Es la alternativa más económica: A y B son los selectores y C pasa a las entra
 | 1 | 0 | 0 | 1 | I2 = C |
 | 1 | 1 | 0 | 1 | I3 = C |
 
-> 📝 La práctica usa `Σm(1,2,6,7)`; la función `Σm(1,2,5,7)` de estos ejercicios es un ejemplo de estudio distinto.
-
 #### Ejercicio 3. Otra función con multiplexor 4:1
 
 **Enunciado:** implementar `G(A,B,C) = Σm(0,3,5,6)` con A y B como selectores.
@@ -382,9 +381,9 @@ I LED tecla = (5 - 2 - 0,4) / 470 = 5,53 mA
 
 | Evidencia | Sección | Estado |
 |:---|:---:|:---:|
-| Fotografías del montaje físico | 2.5 | ✅ Insertadas |
-| Simulación del demultiplexor | 2.6 | ✅ Insertada |
-| Simulación del multiplexor | 2.7 | ✅ Insertada |
+| Fotografías del montaje físico | 2.5 | 📷 Ver sección |
+| Simulación del demultiplexor | 2.6 | 📷 Ver sección |
+| Simulación del multiplexor | 2.7 | 📷 Ver sección |
 | Tablas de valores previstos y observados | 2.3 a 2.7 | ✅ Registradas |
 | Diagnóstico de fallas | 2.8 | ✅ Registrado |
 | Archivos de simulación | 2.10 | ✅ Enlazados |
@@ -405,8 +404,6 @@ I LED tecla = (5 - 2 - 0,4) / 470 = 5,53 mA
 El estudio de la selección y codificación de datos permitió comprender los circuitos combinacionales que administran información digital y las diferencias entre multiplexores, demultiplexores, codificadores y decodificadores.
 
 En la práctica, acoplar el 74LS148 con el 74LS47 exigió compatibilizar su polaridad mediante inversores, y se confirmó que prevalece la tecla de mayor índice. Las simulaciones mostraron que el 74LS138 funciona como demultiplexor usando una habilitación como línea de datos, y que el 74LS153 permite implementar funciones de tres variables. Verificar por etapas facilitó localizar las fallas.
-
-[⬆ Volver al índice](#-índice-de-contenidos) · [Semana 7 ➡](#semana-7)
 
 </details>
 
@@ -689,10 +686,10 @@ En esta configuración el ciclo de trabajo no puede ser exactamente 50 %, porque
 
 | Evidencia | Sección | Estado |
 |:---|:---:|:---:|
-| Simulación en Multisim | 2.1 | ⏳ Falta insertar imagen |
-| Montaje del latch S'R' | 2.2 | ✅ Enlace · ⏳ Falta imagen |
-| Montaje del latch D | 2.3 | ⏳ Falta insertar imagen |
-| Reloj NE555 + latch D | 2.4 | ✅ Video · ⏳ Falta imagen |
+| Simulación en Multisim | 2.1 | 📷 Ver sección |
+| Montaje del latch S'R' | 2.2 | ✅ Enlace · 📷 Ver sección |
+| Montaje del latch D | 2.3 | 📷 Ver sección |
+| Reloj NE555 + latch D | 2.4 | ✅ Video · 📷 Ver sección |
 | Tablas de resultados y estado prohibido | 2.2 a 2.4 | ✅ Registradas |
 
 ---
@@ -710,8 +707,6 @@ En esta configuración el ciclo de trabajo no puede ser exactamente 50 %, porque
 ### 6. 📝 Conclusión
 
 La lógica secuencial permite que un circuito recuerde información gracias a la realimentación. En la práctica, el latch S'R' con NAND reprodujo los estados de set, reset y memoria; en el estado prohibido ambas salidas quedaron en 1 y, al liberarlas a la vez, el resultado fue impredecible. El latch D copió su entrada con EN = 1 y la retuvo con EN = 0. El reloj NE555 gobernó correctamente el latch, con una frecuencia medida muy cercana a la calculada.
-
-[⬅ Semana 5](#semana-5) · [⬆ Volver al índice](#-índice-de-contenidos) · [Semana 8 ➡](#semana-8)
 
 </details>
 
@@ -913,8 +908,6 @@ No hay evidencias prácticas porque la actividad APE 007 no se desarrolló.
 
 Los flip-flops son elementos fundamentales de los circuitos secuenciales porque almacenan información y cambian de estado en sincronía con una señal de reloj. Se estudiaron los tipos D, JK y T, sus tablas características y de excitación, las entradas asíncronas y su diferencia con los latches. Estos conceptos son la base para diseñar circuitos secuenciales más complejos.
 
-[⬅ Semana 7](#semana-7) · [⬆ Volver al índice](#-índice-de-contenidos) · [Semana 9 ➡](#semana-9)
-
 </details>
 
 ---
@@ -1093,7 +1086,7 @@ D0 = X
 Z  = Q1 AND X
 ```
 
-> ⚠️ **REVISAR:** La versión anterior tenía `D1 = NOT Q1 AND Q0 AND NOT X` y `Z = Q1 AND NOT Q0 AND X`. Son circuitos válidos, pero no aprovechan las condiciones indiferentes que se declaraban. Las ecuaciones de arriba son las mínimas.
+> 📝 Estas ecuaciones son las mínimas porque aprovechan el estado no utilizado como condición indiferente.
 
 **Comportamiento en el estado no utilizado (11) con las ecuaciones mínimas:**
 
@@ -1156,8 +1149,6 @@ No hay evidencias prácticas porque la actividad APE 008 no se desarrolló.
 ### 6. 📝 Conclusión
 
 Las máquinas de estados finitos permiten diseñar circuitos secuenciales que responden a las entradas mediante estados y transiciones. Se estudiaron los modelos Moore y Mealy y el procedimiento para transformar un problema de control en un circuito digital. El detector de la secuencia 101 permitió aplicar ese procedimiento, desde el diagrama de estados hasta las ecuaciones lógicas.
-
-[⬅ Semana 8](#semana-8) · [⬆ Volver al índice](#-índice-de-contenidos)
 
 </details>
 
