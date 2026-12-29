@@ -1,8 +1,7 @@
 # Unidad 2 –
 
 <details>
-Semana 5
-## Selección y codificación de datos
+  <summary><strong>🔵 SEMANA 5: Selección y codificación de datos</strong></summary>
 
 ### 1. Introducción
 
@@ -322,8 +321,8 @@ Asimismo, se comprendió que los multiplexores no solamente permiten seleccionar
 
 </details>
 <details>
-# Semana 7 – Análisis de la lógica secuencial
-
+<summary><strong>🔵 SEMANA 7: Análisis de la lógica secuencial </strong></summary>
+  
 ## 1. Síntesis teórica
 
 En esta semana se inició el estudio de la lógica secuencial, que se diferencia de la lógica combinacional porque su salida no depende únicamente de las entradas actuales, sino también del estado anterior del circuito. Esto permite almacenar información y construir sistemas capaces de recordar estados.
