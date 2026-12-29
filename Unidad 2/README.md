@@ -1,5 +1,6 @@
 # Unidad 2 –
 
+<details>
 Semana 5
 ## Selección y codificación de datos
 
@@ -319,6 +320,8 @@ El estudio de la selección y codificación de datos permitió comprender el fun
 
 Asimismo, se comprendió que los multiplexores no solamente permiten seleccionar señales de entrada, sino que también pueden utilizarse para implementar funciones lógicas, convirtiéndose en una herramienta útil para el diseño de circuitos digitales.
 
+</details>
+<details>
 # Semana 7 – Análisis de la lógica secuencial
 
 ## 1. Síntesis teórica
@@ -501,4 +504,5 @@ En esta sección se incorporarán las evidencias de la práctica APE 006.
 - ¿Cuál es la diferencia entre un circuito sensible al nivel y uno disparado por flanco?
 - ¿Cómo afectan los tiempos de establecimiento y mantenimiento al funcionamiento de un circuito secuencial?
 - ¿Cómo se puede modificar la frecuencia de una señal generada mediante el temporizador 555?
+  </details>
  [⬅ Volver al inicio](../README.md)
