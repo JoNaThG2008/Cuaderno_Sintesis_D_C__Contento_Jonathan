@@ -25,20 +25,6 @@ A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios práct
 | [🟠 Semana 9](#semana-9) | Circuitos secuenciales sincrónicos | APE 008 |
 
 </details>
-
-> 🔎 **VERIFICAR:** La unidad salta de la semana 5 a la semana 7. Confirmar en el sílabo qué corresponde a la semana 6 (tema, práctica o evaluación).
-
-### 🚦 Estado general de la unidad
-
-| Semana | Ejercicios teóricos | Simulación | Montaje físico | Evidencias adjuntas |
-|:---:|:---:|:---:|:---:|:---:|
-| 5 | ✅ Resueltos | 📝 Declarada, sin captura | 📝 Declarado, sin fotografía | ⏳ Pendientes |
-| 7 | ✅ Resueltos | ⏳ Pendiente | 🔎 Según la guía | ⏳ Pendientes |
-| 8 | ✅ Resueltos | ⏳ Pendiente | 🔎 Según la guía | ⏳ Pendientes |
-| 9 | ✅ Resueltos | ⏳ Pendiente | 🔎 Según la guía | ⏳ Pendientes |
-
----
-
 <a id="semana-5"></a>
 
 <details>
