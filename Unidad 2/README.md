@@ -1,7 +1,4 @@
 # 📘 Unidad 2 – Diseño de Circuitos
-
-[⬅ Volver al inicio](../README.md)
-
 ## Introducción
 
 En esta unidad se estudian diferentes técnicas utilizadas en el diseño de circuitos digitales. Se comienza con los sistemas de selección y codificación de datos (multiplexores, demultiplexores, codificadores y decodificadores). Posteriormente, se aborda la lógica secuencial, que permite almacenar información y controlar el comportamiento de un circuito mediante señales de reloj y estados internos.
@@ -13,17 +10,6 @@ A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios práct
 ---
 
 ## 📚 Índice de contenidos
-
-<details open>
-<summary><strong>Ver las semanas de la unidad</strong></summary>
-
-| Semana | Tema | Práctica |
-|:---:|:---|:---:|
-| [🔵 Semana 5](#semana-5) | Selección y codificación de datos | APE 005 |
-| [🟢 Semana 7](#semana-7) | Análisis de la lógica secuencial | APE 006 |
-| [🟣 Semana 8](#semana-8) | Flip-flops disparados por flanco | APE 007 |
-| [🟠 Semana 9](#semana-9) | Circuitos secuenciales sincrónicos | APE 008 |
-
 </details>
 <a id="semana-5"></a>
 
