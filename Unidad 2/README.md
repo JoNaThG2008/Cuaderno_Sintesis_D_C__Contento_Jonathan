@@ -1,6 +1,13 @@
-# Unidad 2 –
+# 📘 Unidad 2 – Diseño de circuitos
+## Introducción
 
-<details>
+En esta unidad se estudian diferentes técnicas utilizadas en el diseño de circuitos digitales. Se comienza con los sistemas de selección y codificación de datos, mediante dispositivos como multiplexores, demultiplexores, codificadores y decodificadores. Posteriormente, se aborda la lógica secuencial, que permite almacenar información y controlar el comportamiento de un circuito mediante señales de reloj y estados internos.
+
+A lo largo de las semanas se desarrollan conceptos teóricos y ejercicios prácticos para comprender cómo funcionan estos circuitos, cómo se representan mediante tablas y diagramas, y cómo se aplican en el diseño de sistemas digitales.
+
+### 📚 Contenido de la unidad
+
+- <details>
   <summary><strong>🔵 SEMANA 5: Selección y codificación de datos</strong></summary>
 
 ### 1. Introducción
@@ -320,9 +327,8 @@ El estudio de la selección y codificación de datos permitió comprender el fun
 Asimismo, se comprendió que los multiplexores no solamente permiten seleccionar señales de entrada, sino que también pueden utilizarse para implementar funciones lógicas, convirtiéndose en una herramienta útil para el diseño de circuitos digitales.
 
 </details>
-<details>
-<summary><strong>🔵 SEMANA 7: Análisis de la lógica secuencial </strong></summary>
-  
+\<details>
+&#x20; \<summary>\<strong>🟢 SEMANA 7: Análisis de la lógica secuencial\</strong>\</summary>
 ## 1. Síntesis teórica
 
 En esta semana se inició el estudio de la lógica secuencial, que se diferencia de la lógica combinacional porque su salida no depende únicamente de las entradas actuales, sino también del estado anterior del circuito. Esto permite almacenar información y construir sistemas capaces de recordar estados.
@@ -503,5 +509,597 @@ En esta sección se incorporarán las evidencias de la práctica APE 006.
 - ¿Cuál es la diferencia entre un circuito sensible al nivel y uno disparado por flanco?
 - ¿Cómo afectan los tiempos de establecimiento y mantenimiento al funcionamiento de un circuito secuencial?
 - ¿Cómo se puede modificar la frecuencia de una señal generada mediante el temporizador 555?
+
+\</details>
+\<details>
+&#x20; \<summary>\<strong>🟣 SEMANA 8: Flip-flops disparados por flanco\</strong>\</summary>
+---
+<details>
+  <summary><strong>📌 Información general</strong></summary>
+
+**Tema:** Flip-flops disparados por flanco: D, JK y T. Entradas asíncronas. Tablas características y de excitación.
+
+**Práctica:** APE 007 – Flip-flops y disparo por flanco.
+
+**Objetivo:** Comprender el funcionamiento de los flip-flops, sus diferentes tipos y su utilización en circuitos secuenciales sincronizados mediante una señal de reloj.
+
+</details>
+
+## 1. 📖 Síntesis teórica
+
+### 1.1. ¿Qué es un flip-flop?
+
+Un flip-flop es un circuito lógico secuencial capaz de almacenar un bit de información. Su estado de salida cambia principalmente cuando recibe un evento específico de la señal de reloj, conocido como flanco.
+
+A diferencia de un latch, que puede cambiar su estado mientras su señal de habilitación está activa, el flip-flop responde a un instante determinado de la señal de reloj.
+
+**Características principales:**
+- Almacena un bit de información.
+- Posee dos salidas complementarias: Q y Q̅.
+- Puede activarse por flanco de subida o de bajada.
+- Se utiliza en registros, contadores y sistemas secuenciales.
+
+### 1.2. Señal de reloj y tipos de flanco
+
+La señal de reloj es una señal periódica que permite sincronizar los cambios de estado de los circuitos secuenciales.
+
+Existen dos tipos principales de disparo:
+
+- **Flanco de subida:** ocurre cuando la señal cambia de nivel bajo a nivel alto.
+- **Flanco de bajada:** ocurre cuando la señal cambia de nivel alto a nivel bajo.
+
+El tipo de flanco depende del diseño del flip-flop utilizado.
+
+### 1.3. Tipos de flip-flops
+
+#### 🔹 Flip-flop D (Data)
+
+El flip-flop D almacena el valor presente en su entrada D cuando ocurre el flanco activo del reloj.
+
+**Ecuación característica:**
+
+```text
+Q(t+1) = D
+```
+
+**Tabla característica:**
+
+| D | Q(t+1) |
+|---|---|
+| 0 | 0 |
+| 1 | 1 |
+
+**Funcionamiento:** La salida toma el valor de la entrada D cuando se produce el flanco activo del reloj.
+
+#### 🔹 Flip-flop JK
+
+El flip-flop JK es una evolución del flip-flop SR. Permite mantener, establecer, reiniciar o invertir el estado de salida.
+
+**Tabla característica:**
+
+| J | K | Q(t+1) | Operación |
+|---|---|---|---|
+| 0 | 0 | Q(t) | Mantener |
+| 0 | 1 | 0 | Reset |
+| 1 | 0 | 1 | Set |
+| 1 | 1 | NOT Q(t) | Conmutar |
+
+**Ecuación característica:**
+
+```text
+Q(t+1) = (J AND NOT Q) OR (NOT K AND Q)
+```
+
+**Funcionamiento:** Cuando J y K están en 1, la salida cambia al estado contrario en cada flanco activo del reloj.
+
+#### 🔹 Flip-flop T (Toggle)
+
+El flip-flop T cambia su estado cuando la entrada T está en 1 y conserva su estado cuando T está en 0.
+
+**Tabla característica:**
+
+| T | Q(t+1) | Operación |
+|---|---|---|
+| 0 | Q(t) | Mantener |
+| 1 | NOT Q(t) | Conmutar |
+
+**Ecuación característica:**
+
+```text
+Q(t+1) = T XOR Q(t)
+```
+
+**Funcionamiento:** Se utiliza principalmente en circuitos contadores, porque permite alternar el estado de salida en cada flanco activo cuando T vale 1.
+
+### 1.4. Comparación de los flip-flops
+
+| Tipo | Funcionamiento principal | Aplicación |
+|---|---|---|
+| D | Almacena el valor de su entrada. | Registros de datos. |
+| JK | Permite mantener, establecer, reiniciar o conmutar. | Contadores y circuitos de control. |
+| T | Alterna su estado cuando T = 1. | Contadores binarios. |
+
+### 1.5. Entradas asíncronas: PRESET y CLEAR
+
+Algunos flip-flops poseen entradas adicionales que permiten modificar su estado sin esperar un flanco de reloj.
+
+- **PRESET (PRE):** establece la salida Q en 1.
+- **CLEAR (CLR):** establece la salida Q en 0.
+
+Estas entradas se conocen como asíncronas porque actúan independientemente de la señal de reloj.
+
+**Tabla de funcionamiento conceptual:**
+
+| PRE | CLR | Q | Operación |
+|---|---|---|---|
+| 0 | 0 | Según el reloj | Funcionamiento normal |
+| 1 | 0 | 1 | Preset |
+| 0 | 1 | 0 | Clear |
+| 1 | 1 | No permitido en este modelo | Estado no válido |
+
+**Nota:** Esta tabla supone entradas asíncronas activas en nivel alto. En circuitos integrados reales pueden ser activas en nivel bajo, por lo que es necesario revisar su hoja de datos.
+
+### 1.6. Tabla de excitación
+
+Las tablas de excitación permiten determinar qué valores deben colocarse en las entradas de un flip-flop para conseguir una transición determinada entre el estado actual y el siguiente.
+
+**Flip-flop D:**
+
+| Q(t) | Q(t+1) | D |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+**Flip-flop JK:**
+
+| Q(t) | Q(t+1) | J | K |
+|---|---|---|---|
+| 0 | 0 | 0 | X |
+| 0 | 1 | 1 | X |
+| 1 | 0 | X | 1 |
+| 1 | 1 | X | 0 |
+
+**Flip-flop T:**
+
+| Q(t) | Q(t+1) | T |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+**Nota:** La X representa una condición indiferente; puede tomar 0 o 1 sin afectar la transición deseada.
+
+### 1.7. Diferencia entre latch y flip-flop
+
+| Característica | Latch | Flip-flop |
+|---|---|---|
+| Activación | Por nivel de habilitación. | Por flanco de reloj. |
+| Cambio de estado | Mientras está habilitado. | En el flanco activo. |
+| Sincronización | Sensible al nivel. | Sensible al flanco. |
+| Aplicaciones | Almacenamiento básico. | Registros y contadores sincronizados. |
+
+---
+
+## 2. 🧪 Actividad práctica APE 007 – Flip-flops y disparo por flanco
+
+**Objetivo:** Comprobar el funcionamiento de los flip-flops y observar cómo responden ante diferentes señales de entrada y eventos de reloj.
+
+### Actividades desarrolladas según la práctica
+
+1. Simular flip-flops D y JK.
+2. Comprobar el comportamiento ante flancos de subida y bajada.
+3. Experimentar con las entradas asíncronas PRESET y CLEAR.
+4. Comparar el funcionamiento de un latch con el de un flip-flop.
+
+### Aspectos que se deben comprobar
+
+- El cambio de estado ocurre en el flanco correspondiente.
+- El flip-flop D almacena el valor de su entrada.
+- El flip-flop JK permite realizar las operaciones de mantenimiento, SET, RESET y conmutación.
+- Las entradas asíncronas pueden modificar la salida sin depender del reloj.
+
+---
+
+## 3. 💡 Circuitos y ejercicios resueltos
+
+Los siguientes ejercicios permiten comprobar teóricamente el funcionamiento de cada tipo de flip-flop.
+
+### Ejercicio 1. Flip-flop D
+
+**Enunciado:** Un flip-flop D recibe la siguiente secuencia de valores en su entrada: 1, 0, 1, 1. Determinar la salida después de cada flanco activo del reloj, considerando que inicialmente Q = 0.
+
+| Flanco | Entrada D | Salida Q |
+|---|---|---|
+| Inicial | - | 0 |
+| 1 | 1 | 1 |
+| 2 | 0 | 0 |
+| 3 | 1 | 1 |
+| 4 | 1 | 1 |
+
+**Resultado:** La salida Q toma el valor de D en cada flanco activo del reloj.
+
+### Ejercicio 2. Flip-flop JK
+
+**Enunciado:** Un flip-flop JK inicia con Q = 0 y recibe las siguientes combinaciones de entrada: (1,0), (0,0), (1,1) y (0,1). Determinar la salida después de cada flanco activo.
+
+| Flanco | J | K | Q(t) | Q(t+1) |
+|---|---|---|---|---|
+| Inicial | - | - | - | 0 |
+| 1 | 1 | 0 | 0 | 1 |
+| 2 | 0 | 0 | 1 | 1 |
+| 3 | 1 | 1 | 1 | 0 |
+| 4 | 0 | 1 | 0 | 0 |
+
+**Resultado:** El flip-flop JK realiza las operaciones de SET, mantenimiento, conmutación y RESET según sus entradas.
+
+### Ejercicio 3. Flip-flop T
+
+**Enunciado:** Un flip-flop T inicia con Q = 0 y recibe la secuencia de entradas T = 1, 1, 0, 1, 0. Determinar el estado de salida después de cada flanco activo.
+
+| Flanco | T | Q(t) | Q(t+1) |
+|---|---|---|---|
+| Inicial | - | - | 0 |
+| 1 | 1 | 0 | 1 |
+| 2 | 1 | 1 | 0 |
+| 3 | 0 | 0 | 0 |
+| 4 | 1 | 0 | 1 |
+| 5 | 0 | 1 | 1 |
+
+**Resultado:** La salida cambia cuando T = 1 y mantiene su estado cuando T = 0.
+
+---
+
+## 4. 📷 Registro de evidencias
+
+En esta sección se incorporarán las evidencias correspondientes a la práctica APE 007.
+
+| Evidencia | Descripción |
+|---|---|
+| Captura 1 | Simulación del flip-flop D. |
+| Captura 2 | Simulación del flip-flop JK. |
+| Captura 3 | Comprobación de los flancos de reloj. |
+| Captura 4 | Prueba de las entradas asíncronas. |
+| Captura 5 | Comparación entre latch y flip-flop. |
+
+> **Pendiente:** Agregar las capturas y observaciones obtenidas durante la simulación.
+
+---
+
+## 5. ❓ Dudas pendientes
+
+- ¿Qué diferencias existen entre los flip-flops activados por flanco de subida y los activados por flanco de bajada?
+- ¿Cómo se determina el tipo de flanco de un flip-flop a partir de su símbolo lógico?
+- ¿Qué consecuencias puede tener activar simultáneamente las entradas PRESET y CLEAR?
+- ¿Cómo se puede convertir un flip-flop de un tipo a otro utilizando lógica combinacional?
+
+---
+
+## 6. 📝 Conclusión
+
+Los flip-flops son elementos fundamentales de los circuitos secuenciales porque permiten almacenar información y modificar su estado de manera sincronizada con una señal de reloj. Se estudiaron los tipos D, JK y T, sus tablas características, tablas de excitación y entradas asíncronas.
+
+Además, se identificaron las diferencias entre los latches y los flip-flops, comprendiendo la importancia del disparo por flanco en el diseño de sistemas digitales. Los ejercicios permiten reforzar su funcionamiento y sirven como base para el diseño de circuitos secuenciales más complejos.
+\</details>
+\<details>
+&#x20; \<summary>\<strong>🟠 SEMANA 9: Análisis y diseño de circuitos secuenciales sincrónicos\</strong>\</summary>
+---
+
+<details>
+  <summary><strong>📌 Información general</strong></summary>
+
+**Tema:** Análisis y diseño de circuitos secuenciales sincrónicos mediante máquinas de estados finitos.
+
+**Práctica:** APE 008 – Diseño de una máquina de estados finitos.
+
+**Objetivo:** Comprender el funcionamiento de las máquinas de estados finitos y aplicar un procedimiento de diseño que permita transformar un problema de control en un circuito secuencial.
+
+</details>
+
+## 1. 📖 Síntesis teórica
+
+### 1.1. ¿Qué es un circuito secuencial sincrónico?
+
+Un circuito secuencial sincrónico es un sistema digital cuya salida depende tanto de las entradas actuales como del estado en el que se encontraba anteriormente.
+
+Su funcionamiento está coordinado por una señal de reloj, que determina cuándo se actualiza el estado del circuito.
+
+**Características principales:**
+- Almacena información mediante flip-flops.
+- Utiliza una señal de reloj para sincronizar los cambios de estado.
+- Sus salidas pueden depender de las entradas actuales y del estado almacenado.
+- Se utiliza en sistemas de control, detectores de secuencias y circuitos digitales.
+
+### 1.2. Máquinas de estados finitos (FSM)
+
+Una máquina de estados finitos (FSM, por sus siglas en inglés) es un modelo utilizado para representar el comportamiento de un circuito secuencial mediante un conjunto limitado de estados.
+
+Cada estado representa una condición o situación del sistema. Dependiendo de las entradas recibidas, la máquina puede permanecer en el mismo estado o pasar a otro.
+
+**Elementos principales:**
+
+- **Estados:** representan las diferentes condiciones del sistema.
+- **Entradas:** señales que influyen en las transiciones.
+- **Transiciones:** cambios de un estado a otro.
+- **Salidas:** respuestas que genera el circuito.
+- **Reloj:** sincroniza las transiciones de estado.
+
+### 1.3. Modelos Moore y Mealy
+
+Existen dos modelos principales para diseñar máquinas de estados finitos.
+
+#### 🔹 Modelo Moore
+
+En una máquina Moore, las salidas dependen únicamente del estado actual.
+
+**Características:**
+- La salida está asociada a cada estado.
+- Los cambios de salida se producen cuando cambia el estado.
+- Puede necesitar más estados para representar un mismo comportamiento.
+
+**Relación funcional:**
+
+```text
+Estado siguiente = f(Estado actual, Entradas)
+
+Salida = f(Estado actual)
+```
+
+#### 🔹 Modelo Mealy
+
+En una máquina Mealy, las salidas dependen del estado actual y de las entradas recibidas.
+
+**Características:**
+- Las salidas se determinan mediante el estado y las entradas.
+- Puede necesitar menos estados que una máquina Moore.
+- La salida puede cambiar cuando cambia una entrada, sin esperar necesariamente a una transición de estado.
+
+**Relación funcional:**
+
+```text
+Estado siguiente = f(Estado actual, Entradas)
+
+Salida = f(Estado actual, Entradas)
+```
+
+#### Comparación entre Moore y Mealy
+
+| Característica | Moore | Mealy |
+|---|---|---|
+| Dependencia de la salida | Estado actual. | Estado actual y entradas. |
+| Cambios de salida | Al cambiar de estado. | Al cambiar el estado o las entradas. |
+| Diagrama | Salidas dentro de los estados. | Salidas en las transiciones. |
+| Número de estados | Puede ser mayor. | Puede ser menor. |
+
+### 1.4. Diagrama de estados
+
+El diagrama de estados es una representación gráfica del funcionamiento de una máquina de estados finitos.
+
+Utiliza símbolos para representar los estados y flechas para indicar las transiciones entre ellos.
+
+**Elementos utilizados:**
+
+- Círculos: representan los estados.
+- Flechas: representan las transiciones.
+- Etiquetas: indican las condiciones de entrada.
+- Salidas: se representan dentro de los estados en Moore y sobre las transiciones en Mealy.
+
+### 1.5. Tabla de transición de estados
+
+La tabla de transición permite organizar el comportamiento de una máquina de estados.
+
+Relaciona el estado actual y las entradas con el estado siguiente y las salidas correspondientes.
+
+| Estado actual | Entrada | Estado siguiente | Salida |
+|---|---|---|---|
+| A | 0 | A | 0 |
+| A | 1 | B | 0 |
+| B | 0 | C | 0 |
+| B | 1 | B | 0 |
+
+*Nota: esta tabla es un ejemplo parcial. Las tablas completas deben incluir todas las combinaciones de entradas y estados.*
+
+### 1.6. Procedimiento para diseñar una máquina de estados finitos
+
+Para diseñar un circuito secuencial sincrónico se sigue un procedimiento ordenado:
+
+1. **Analizar el problema:** identificar qué debe realizar el circuito, sus entradas y sus salidas.
+2. **Definir los estados:** determinar las diferentes situaciones necesarias para representar el comportamiento.
+3. **Construir el diagrama de estados:** representar gráficamente los estados y sus transiciones.
+4. **Crear la tabla de estados:** organizar las transiciones y salidas.
+5. **Asignar códigos binarios:** representar cada estado mediante combinaciones de bits.
+6. **Seleccionar los flip-flops:** determinar qué tipo de flip-flop se utilizará.
+7. **Construir las tablas de excitación:** obtener los valores necesarios en las entradas de los flip-flops.
+8. **Simplificar las ecuaciones:** utilizar mapas de Karnaugh para obtener las funciones lógicas.
+9. **Construir el circuito final:** implementar las ecuaciones mediante compuertas y flip-flops.
+10. **Verificar el funcionamiento:** comprobar que el circuito cumpla con las transiciones establecidas.
+
+---
+
+## 2. 🧪 Actividad práctica APE 008 – Diseño de una máquina de estados finitos
+
+**Objetivo:** Diseñar y simular una máquina de estados finitos a partir de un requerimiento de control, verificando sus transiciones y ecuaciones lógicas.
+
+### Actividades contempladas en la práctica
+
+1. Interpretar un requerimiento de control y convertirlo en un diagrama de estados.
+2. Elaborar la tabla de transiciones.
+3. Asignar códigos binarios a los estados.
+4. Obtener las ecuaciones de entrada de los flip-flops.
+5. Simplificar las ecuaciones mediante mapas de Karnaugh.
+6. Implementar y simular el circuito.
+7. Comprobar que las transiciones correspondan al comportamiento esperado.
+
+### Aspectos que se deben comprobar
+
+- Que cada combinación de entradas produzca la transición correspondiente.
+- Que el circuito conserve correctamente su estado entre flancos de reloj.
+- Que las salidas respondan de acuerdo con el modelo seleccionado.
+- Que las ecuaciones obtenidas representen correctamente la tabla de estados.
+
+---
+
+## 3. 💡 Circuito resuelto: Detector de secuencia de tres bits
+
+### 3.1. Planteamiento del problema
+
+Diseñar una máquina de estados finitos que detecte la secuencia binaria **101** en una entrada serial X.
+
+Cuando se complete la secuencia, la salida Z debe activarse durante la detección. Se utilizará una máquina Mealy y se permitirá detectar secuencias que se superpongan.
+
+### 3.2. Definición de estados
+
+Se necesitan tres estados para representar el progreso de la detección:
+
+| Estado | Significado |
+|---|---|
+| A | No se ha detectado ningún bit inicial de la secuencia. |
+| B | Se ha recibido el primer bit: 1. |
+| C | Se ha recibido la secuencia parcial: 10. |
+
+La máquina comienza en el estado A.
+
+### 3.3. Diagrama de estados
+
+Las transiciones se representan con el formato `Entrada/Salida`.
+
+```text
+             1/0
+        ┌───────────┐
+        ▼           │
+      ┌─────┐     ┌─────┐
+ ┌───►│  A  │────►│  B  │
+ │    └─────┘ 1/0 └─────┘
+ │       ▲           │
+ │       │           │ 0/0
+ │       │           ▼
+ │       │         ┌─────┐
+ │       └── 0/0 ──│  C  │
+ │                 └─────┘
+ │                    │
+ └────────── 1/1 ─────┘
+```
+
+**Interpretación:**
+- Desde A, si llega 0, permanece en A.
+- Desde A, si llega 1, pasa a B.
+- Desde B, si llega 1, permanece en B porque ese bit puede iniciar una nueva secuencia.
+- Desde B, si llega 0, pasa a C.
+- Desde C, si llega 0, regresa a A.
+- Desde C, si llega 1, detecta la secuencia 101, activa Z y pasa a B para permitir superposición.
+
+### 3.4. Tabla de transición de estados
+
+| Estado actual | X | Estado siguiente | Z |
+|---|---|---|---|
+| A | 0 | A | 0 |
+| A | 1 | B | 0 |
+| B | 0 | C | 0 |
+| B | 1 | B | 0 |
+| C | 0 | A | 0 |
+| C | 1 | B | 1 |
+
+### 3.5. Asignación de estados
+
+Para implementar el circuito se asignan códigos binarios a los estados.
+
+Se utilizarán dos flip-flops D:
+
+| Estado | Q1 | Q0 |
+|---|---|---|
+| A | 0 | 0 |
+| B | 0 | 1 |
+| C | 1 | 0 |
+| No utilizado | 1 | 1 |
+
+### 3.6. Tabla de transición binaria
+
+| Q1 | Q0 | X | Q1 siguiente | Q0 siguiente | Z |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+
+### 3.7. Obtención de las ecuaciones
+
+Como se utilizarán flip-flops D, las entradas de cada flip-flop corresponden directamente al estado siguiente:
+
+```text
+D1 = Q1 siguiente
+
+D0 = Q0 siguiente
+```
+
+A partir de la tabla de transición y considerando el estado no utilizado como condición indiferente para la simplificación, se obtienen:
+
+**Ecuación para el primer flip-flop:**
+
+```text
+D1 = NOT Q1 AND Q0 AND NOT X
+```
+
+**Ecuación para el segundo flip-flop:**
+
+```text
+D0 = X
+```
+
+**Ecuación de salida:**
+
+```text
+Z = Q1 AND NOT Q0 AND X
+```
+
+### 3.8. Esquema lógico del circuito
+
+El circuito se compone de:
+
+- Dos flip-flops D para almacenar el estado actual.
+- Compuertas lógicas para implementar D1.
+- Una conexión directa de X a D0.
+- Compuertas lógicas para obtener la salida Z.
+- Una señal de reloj común para ambos flip-flops.
+- Un mecanismo de inicialización para comenzar en el estado A.
+
+**Resultado esperado:** El circuito debe activar Z cuando recibe la secuencia 101 y regresar al estado B para permitir detectar una nueva secuencia que comparta el último bit de la anterior.
+
+---
+
+## 4. 📷 Registro de evidencias
+
+En esta sección se incorporarán las evidencias correspondientes a la práctica APE 008.
+
+| Evidencia | Descripción |
+|---|---|
+| Captura 1 | Diagrama de estados de la máquina diseñada. |
+| Captura 2 | Tabla de transiciones y asignación binaria. |
+| Captura 3 | Mapas de Karnaugh y ecuaciones simplificadas. |
+| Captura 4 | Implementación del circuito con flip-flops. |
+| Captura 5 | Simulación y comprobación de las transiciones. |
+
+> **Pendiente:** Incorporar las capturas y observaciones obtenidas durante la práctica.
+
+---
+
+## 5. ❓ Dudas pendientes
+
+- ¿Cómo determinar la cantidad mínima de estados que necesita una máquina de estados finitos?
+- ¿En qué situaciones conviene utilizar el modelo Moore en lugar del modelo Mealy?
+- ¿Cómo se realiza correctamente la asignación binaria de estados?
+- ¿Qué sucede cuando el circuito llega a un estado no utilizado?
+- ¿Cómo influye la selección del tipo de flip-flop en las ecuaciones del circuito?
+
+---
+
+## 6. 📝 Conclusión
+
+Las máquinas de estados finitos permiten representar y diseñar circuitos secuenciales capaces de responder a diferentes condiciones de entrada mediante estados y transiciones. Durante esta semana se estudiaron los modelos Moore y Mealy, sus diferencias y el procedimiento necesario para transformar un problema de control en un circuito digital.
+
+El detector de secuencia 101 permitió aplicar estos conocimientos mediante la definición de estados, la construcción de tablas de transición, la asignación binaria y la obtención de ecuaciones lógicas. Estos procedimientos constituyen una base importante para diseñar sistemas digitales de control más complejos.
   </details>
  [⬅ Volver al inicio](../README.md)
