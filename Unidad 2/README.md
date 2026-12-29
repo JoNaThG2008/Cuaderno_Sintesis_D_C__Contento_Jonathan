@@ -1,4 +1,6 @@
-# Unidad 2 – Semana 5
+# Unidad 2 –
+
+Semana 5
 ## Selección y codificación de datos
 
 ### 1. Introducción
@@ -316,4 +318,187 @@ Las siguientes preguntas quedan registradas para su posterior revisión:
 El estudio de la selección y codificación de datos permitió comprender el funcionamiento de diferentes circuitos combinacionales utilizados para administrar información digital. Se identificaron las diferencias entre multiplexores, demultiplexores, codificadores y decodificadores, además de conocer el funcionamiento de los displays de siete segmentos.
 
 Asimismo, se comprendió que los multiplexores no solamente permiten seleccionar señales de entrada, sino que también pueden utilizarse para implementar funciones lógicas, convirtiéndose en una herramienta útil para el diseño de circuitos digitales.
+
+# Semana 7 – Análisis de la lógica secuencial
+
+## 1. Síntesis teórica
+
+En esta semana se inició el estudio de la lógica secuencial, que se diferencia de la lógica combinacional porque su salida no depende únicamente de las entradas actuales, sino también del estado anterior del circuito. Esto permite almacenar información y construir sistemas capaces de recordar estados.
+
+### 1.1. Latches y almacenamiento de información
+
+Un latch es un circuito secuencial capaz de almacenar un bit de información (0 o 1). Su funcionamiento se basa en la realimentación, es decir, parte de sus salidas se conecta nuevamente a sus entradas para conservar el estado almacenado.
+
+A diferencia de los flip-flops, los latches son dispositivos sensibles al nivel de una señal de habilitación y no exclusivamente a un flanco de reloj.
+
+### 1.2. Latch SR con compuertas NOR
+
+El latch SR está formado por dos compuertas NOR conectadas mediante realimentación. Tiene dos entradas:
+
+- S (Set): permite establecer la salida Q en 1.
+- R (Reset): permite establecer la salida Q en 0.
+
+Su funcionamiento es el siguiente:
+
+| S | R | Q siguiente | Estado |
+|---|---|---|---|
+| 0 | 0 | Q anterior | Mantiene |
+| 0 | 1 | 0 | Reinicio |
+| 1 | 0 | 1 | Establecer |
+| 1 | 1 | No permitido | Prohibido |
+
+La combinación S = 1 y R = 1 es un estado prohibido porque ambas salidas del circuito pasan a 0, perdiéndose la condición de complementariedad entre Q y Q negada.
+
+### 1.3. Latch SR con compuertas NAND
+
+También se puede construir un latch SR utilizando dos compuertas NAND. En este caso, las entradas son activas en bajo y se representan como S̅ y R̅.
+
+| S̅ | R̅ | Q siguiente | Estado |
+|---|---|---|---|
+| 1 | 1 | Q anterior | Mantiene |
+| 0 | 1 | 1 | Establecer |
+| 1 | 0 | 0 | Reinicio |
+| 0 | 0 | No permitido | Prohibido |
+
+La principal diferencia con el latch construido con NOR es que las entradas de control son activas en bajo. Por ello, las combinaciones de establecimiento y reinicio cambian.
+
+### 1.4. Latch D
+
+El latch D es una variante que utiliza una sola entrada de datos, denominada D, y una señal de habilitación E.
+
+Su funcionamiento evita que las entradas de establecimiento y reinicio se activen simultáneamente. Cuando E está activa, el circuito permite que la salida siga el valor de D. Cuando E está desactivada, conserva el último valor almacenado.
+
+| E | D | Q siguiente |
+|---|---|---|
+| 0 | X | Q anterior |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+Donde X representa cualquier valor, porque la entrada D no afecta al circuito mientras está deshabilitado.
+
+### 1.5. Señal de reloj y diagramas de tiempo
+
+Una señal de reloj es una señal periódica que alterna entre los niveles lógicos 0 y 1. Se utiliza para establecer referencias temporales en los circuitos digitales.
+
+Algunas de sus características principales son:
+
+- **Período (T):** tiempo que tarda en completarse un ciclo.
+- **Frecuencia (f):** cantidad de ciclos que ocurren por segundo.
+- **Ciclo de trabajo:** porcentaje del período durante el cual la señal permanece en nivel alto.
+
+La relación entre período y frecuencia es:
+
+```text
+f = 1 / T
+T = 1 / f
+```
+
+Los diagramas de tiempo permiten representar los cambios de las señales y observar cómo responde un circuito ante diferentes entradas.
+
+También se estudian los siguientes tiempos:
+
+- **Establecimiento (setup):** tiempo durante el cual una entrada debe permanecer estable antes del instante de referencia.
+- **Mantenimiento (hold):** tiempo durante el cual la entrada debe continuar estable después del instante de referencia.
+- **Propagación:** tiempo que tarda un cambio en la entrada en reflejarse en la salida.
+
+### 1.6. Temporizador 555 en configuración astable
+
+El circuito integrado 555 puede configurarse en modo astable para generar una señal periódica de reloj sin necesitar una señal externa de activación.
+
+En esta configuración, el condensador se carga y descarga continuamente, provocando que la salida cambie entre los niveles alto y bajo.
+
+Su frecuencia aproximada se calcula mediante:
+
+```text
+f = 1.44 / ((RA + 2RB) * C)
+```
+
+Donde:
+- RA y RB representan las resistencias del circuito.
+- C representa la capacitancia del condensador.
+
+## 2. Actividad práctico-experimental (APE 006)
+
+**Nombre de la práctica:** Almacenamiento de un bit con latches.
+
+**Objetivo:** Comprobar el funcionamiento de los latches SR y D mediante simulación, observando cómo almacenan un bit, cómo responden ante diferentes secuencias de entrada y cómo se comportan frente a estados prohibidos.
+
+**Actividades contempladas en la práctica:**
+
+1. Construcción simulada de latches SR y D utilizando compuertas universales.
+2. Comprobación del almacenamiento de un bit ante diferentes secuencias de entrada.
+3. Identificación del estado prohibido del latch SR.
+4. Incorporación de una señal de reloj generada mediante un temporizador 555.
+5. Verificación del comportamiento de los circuitos mediante sus salidas.
+
+## 3. Circuitos resueltos
+
+### 3.1. Latch SR con compuertas NOR
+
+**Datos:** Se desea almacenar un bit utilizando un latch SR construido con compuertas NOR.
+
+**Funcionamiento:**
+
+- Si S = 1 y R = 0, la salida Q se establece en 1.
+- Si S = 0 y R = 1, la salida Q se establece en 0.
+- Si S = 0 y R = 0, se conserva el estado anterior.
+- Si S = 1 y R = 1, se presenta una condición prohibida.
+
+**Resultado:** El circuito permite almacenar un bit mediante dos entradas de control y realimentación entre las compuertas.
+
+### 3.2. Latch SR con compuertas NAND
+
+**Datos:** Se desea almacenar un bit utilizando dos compuertas NAND con entradas activas en bajo.
+
+**Funcionamiento:**
+
+- Si S̅ = 0 y R̅ = 1, Q se establece en 1.
+- Si S̅ = 1 y R̅ = 0, Q se establece en 0.
+- Si ambas entradas son 1, conserva el estado anterior.
+- Si ambas entradas son 0, se presenta una condición prohibida.
+
+**Resultado:** El circuito realiza la misma función de almacenamiento que el latch NOR, pero utiliza entradas de control activas en bajo.
+
+### 3.3. Latch D
+
+**Datos:** Se desea almacenar el valor de una entrada D utilizando una señal de habilitación E.
+
+Para construirlo a partir de un latch SR con NOR se utilizan las siguientes señales:
+
+```text
+S = E AND D
+
+R = E AND NOT D
+```
+
+**Funcionamiento:**
+
+- Cuando E = 0, las entradas del latch SR permanecen desactivadas y se conserva el valor anterior.
+- Cuando E = 1, el valor de D determina el estado de la salida Q.
+- Si D = 1, Q pasa a 1.
+- Si D = 0, Q pasa a 0.
+
+**Resultado:** El latch D permite almacenar un bit y evita la combinación prohibida del latch SR mediante el control de sus entradas.
+
+## 4. Registro de evidencias y resultados
+
+En esta sección se incorporarán las evidencias de la práctica APE 006.
+
+| Evidencia | Descripción |
+|---|---|
+| Simulación del latch SR | Circuito construido con compuertas universales. |
+| Simulación del latch D | Comprobación del almacenamiento de un bit. |
+| Tabla de resultados | Respuesta de los circuitos ante diferentes entradas. |
+| Estado prohibido | Identificación de la combinación no permitida del latch SR. |
+| Señal de reloj | Incorporación del temporizador 555 en configuración astable. |
+
+**Nota:** Se deben agregar las capturas de las simulaciones y los resultados realmente obtenidos durante la práctica.
+
+## 5. Dudas pendientes
+
+- ¿Por qué el latch SR presenta un estado prohibido cuando sus dos entradas se activan simultáneamente?
+- ¿Qué ventajas tiene utilizar un latch D frente a un latch SR?
+- ¿Cuál es la diferencia entre un circuito sensible al nivel y uno disparado por flanco?
+- ¿Cómo afectan los tiempos de establecimiento y mantenimiento al funcionamiento de un circuito secuencial?
+- ¿Cómo se puede modificar la frecuencia de una señal generada mediante el temporizador 555?
  [⬅ Volver al inicio](../README.md)
